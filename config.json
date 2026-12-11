@@ -1,0 +1,139 @@
+{
+  "_about": [
+    "Settings for AutomatedMaintenance.ps1. Every key is optional: a missing key uses the built-in default.",
+    "Keys starting with _ are comments. Invalid values are replaced by safe defaults and the correction is logged.",
+    "Hotkeys: Hotkey = AutoHotkey v2 key spec (# Win, ! Alt, ^ Ctrl, + Shift, < left, > right); Run = what to start",
+    "  (*RunAs prefix = as administrator); WorkingDir optional; %VARIABLES% are expanded; or Ahk = raw AutoHotkey v2 code.",
+    "TaskSettings.<task>: TimeoutMinutes, RetryCount, RetryDelaySeconds, CancelGraceSeconds, DryRun and task options."
+  ],
+  "AhkExePath": "",
+  "AhkScript": "",
+  "Hotkeys": [
+    {
+      "Hotkey": "<#<!t",
+      "Label": "Win + Left Alt + T",
+      "Description": "Open Windows Terminal as Administrator",
+      "Run": "*RunAs wt.exe",
+      "WorkingDir": ""
+    },
+    {
+      "Hotkey": "<#<!c",
+      "Label": "Win + Left Alt + C",
+      "Description": "Open Command Prompt as Administrator",
+      "Run": "*RunAs cmd.exe",
+      "WorkingDir": "%USERPROFILE%"
+    },
+    {
+      "Hotkey": "<#<!p",
+      "Label": "Win + Left Alt + P",
+      "Description": "Open PowerShell as Administrator",
+      "Run": "*RunAs pwsh.exe",
+      "WorkingDir": "%USERPROFILE%"
+    },
+    {
+      "Hotkey": "<^<!e",
+      "Label": "Left Ctrl + Left Alt + E",
+      "Description": "Open Windows Environment Variables",
+      "Run": "rundll32.exe sysdm.cpl,EditEnvironmentVariables",
+      "WorkingDir": ""
+    },
+    {
+      "Hotkey": "<^<!n",
+      "Label": "Left Ctrl + Left Alt + N",
+      "Description": "Open Notepad++",
+      "Run": "C:\\Program Files\\Notepad++\\notepad++.exe",
+      "WorkingDir": ""
+    },
+    {
+      "Hotkey": ">^!t",
+      "Label": "Right Ctrl + Right Alt + T",
+      "Description": "Open Task Scheduler",
+      "Run": "taskschd.msc",
+      "WorkingDir": ""
+    }
+  ],
+  "LegacyAhkScripts": [
+    "C:\\Scripts\\HotKey.ahk",
+    "C:\\Scripts\\Automation\\HotKey.ahk"
+  ],
+  "HotkeyStartTimeoutSeconds": 5,
+  "PopupCountdownSeconds": 10,
+  "WindowAutoCloseSeconds": 30,
+  "MaintenanceIntervalHours": 24,
+  "TaskOrder": [
+    "WindowsUpdate",
+    "StoreUpdate",
+    "DriveOptimization",
+    "QuickHealBooster",
+    "TempCleanup"
+  ],
+  "DefaultExecutionMode": "Visible",
+  "PreferredHost": "PowerShell7",
+  "VisibleHost": "WindowsTerminal",
+  "WindowsTerminalPath": "",
+  "TerminalStartTimeoutSeconds": 20,
+  "ContinueOnFailure": true,
+  "PostActionPolicy": "RequireSuccess",
+  "PostActionCountdownSeconds": 60,
+  "CancelGraceSeconds": 15,
+  "SessionFolderRetention": 10,
+  "LogMaxSizeMB": 10,
+  "LogArchiveRetention": 5,
+  "LogPostponeDays": 7,
+  "TaskSettings": {
+    "WindowsUpdate": {
+      "TimeoutMinutes": 180.0,
+      "RetryCount": 1,
+      "RetryDelaySeconds": 120,
+      "CancelGraceSeconds": 900,
+      "DryRun": false,
+      "ExcludeKBs": [],
+      "IncludeDrivers": false,
+      "IncludeOptional": false
+    },
+    "StoreUpdate": {
+      "TimeoutMinutes": 60.0,
+      "RetryCount": 1,
+      "RetryDelaySeconds": 60,
+      "CancelGraceSeconds": 600,
+      "DryRun": false,
+      "ExcludeIds": [],
+      "WingetPath": ""
+    },
+    "DriveOptimization": {
+      "TimeoutMinutes": 180.0,
+      "RetryCount": 0,
+      "RetryDelaySeconds": 30,
+      "DryRun": false,
+      "ExcludeVolumes": [],
+      "IncludeHiddenVolumes": true,
+      "OnlyVolumes": []
+    },
+    "TempCleanup": {
+      "TimeoutMinutes": 30.0,
+      "RetryCount": 0,
+      "RetryDelaySeconds": 30,
+      "DryRun": false,
+      "Locations": [
+        "%TEMP%",
+        "%SystemRoot%\\Temp"
+      ],
+      "MinAgeHours": 72,
+      "RemoveEmptyFolders": true
+    },
+    "QuickHealBooster": {
+      "TimeoutMinutes": 45.0,
+      "RetryCount": 0,
+      "RetryDelaySeconds": 30,
+      "CancelGraceSeconds": 60,
+      "CloseWindowWhenDone": true,
+      "DryRun": false,
+      "Items": {
+        "TracesCleanup": true,
+        "DiskCleanup": true,
+        "Defragmenter": true,
+        "RegistryCleanup": true
+      }
+    }
+  }
+}
